@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Firebase Google Sign-In Test</title>
+    <script type="module">
+      // Firebase v9 Modular SDK
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/9.24.0/firebase-app.js";
+      import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/9.24.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyB2_82E_Khg0nf1IjDm4LKDqXmEIh7Xrhg",
+        authDomain: "vixdigitalott-75e02.firebaseapp.com",
+        databaseURL: "https://vixdigitalott-75e02-default-rtdb.firebaseio.com",
+        projectId: "vixdigitalott-75e02",
+        storageBucket: "vixdigitalott-75e02.firebasestorage.app",
+        messagingSenderId: "286769456505",
+        appId: "1:286769456505:web:7f1b54d31df421c0f0bba8"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const provider = new GoogleAuthProvider();
+
+      window.signIn = () => {
+        signInWithRedirect(auth, provider);
+      };
+
+      getRedirectResult(auth)
+        .then((result) => {
+          if (result?.user) {
+            console.log("Signed in user:", result.user);
+            document.body.innerHTML += `<p>Welcome, ${result.user.displayName}</p>`;
+          }
+        })
+        .catch((error) => {
+          console.error("Sign-in error:", error);
+          document.body.innerHTML += `<p style="color:red">Error: ${error.message}</p>`;
+        });
+    </script>
+  </head>
+  <body>
+    <h1>Test Google Sign-In</h1>
+    <button onclick="signIn()">Sign in with Google</button>
+  </body>
+</html>
