@@ -36,3 +36,6 @@ node_modules
 node_modules
 /storage/media-library/**/*
 _ide_helper.php
+*.zip
+Streamit-.git/
+streamit-laravel-web-v.1.5.1/
